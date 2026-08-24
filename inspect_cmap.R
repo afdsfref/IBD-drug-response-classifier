@@ -1,0 +1,8 @@
+suppressPackageStartupMessages(library(signatureSearch))
+suppressPackageStartupMessages(library(signatureSearchData))
+cat("signatureSearch 相关函数:\n")
+print(grep("query|cmap|lincs|LINCS|CMAP|connect", ls("package:signatureSearch"), value=TRUE))
+cat("\nsignatureSearchData 数据对象:\n")
+print(data(package="signatureSearchData")$results[, c("Item","Title")])
+cat("\n包内函数:\n")
+print(grep("get|data", ls("package:signatureSearchData"), value=TRUE))

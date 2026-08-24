@@ -1,0 +1,7 @@
+suppressPackageStartupMessages(library(signatureSearch))
+cat("=== args(gess_lincs) ===\n")
+print(args(gess_lincs))
+cat("\n=== formals ===\n")
+print(names(formals(gess_lincs)))
+cat("\n=== 源码前 40 行 ===\n")
+print(tryCatch(head(capture.output(gess_lincs), 40), error=function(e) as.character(e)))

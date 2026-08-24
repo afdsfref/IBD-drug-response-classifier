@@ -1,0 +1,5 @@
+library(data.table)
+md <- fread("data/GSE162335_SingleCellMetadata.txt.gz", sep="\t")
+cat("MajorPopulations:\n"); print(table(md$MajorPopulations))
+cat("\nMinorPopulations:\n"); print(table(md$MinorPopulations))
+cat("\n总细胞:", nrow(md), "\n")

@@ -1,0 +1,10 @@
+#!/usr/bin/env Rscript
+c <- readRDS("results/vdz_GSE234736_counts.rds")
+cat("counts colnames head:", paste(head(colnames(c)), collapse=", "), "\n")
+pd <- read.csv("results/GSE234736_pdata.csv", row.names=1, stringsAsFactors=FALSE)
+cat("title head:", paste(head(pd$title), collapse=", "), "\n")
+base <- pd$vedolizumab.treatment.ch1=="pre" & pd$vedolizuman.response.ch1%in%c("Responder","Non-Responder")
+cat("base count:", sum(base), "\n")
+cat("title in colnames:", sum(pd$title[base] %in% colnames(c)), "\n")
+cat("first 5 title:", paste(pd$title[base][1:5], collapse=", "), "\n")
+cat("first 5 colnames:", paste(colnames(c)[1:5], collapse=", "), "\n")

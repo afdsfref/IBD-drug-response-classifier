@@ -1,0 +1,11 @@
+library(data.table)
+md <- fread("data/GSE162335_SingleCellMetadata.txt.gz")
+cat("元数据 Barcodes 前5:\n"); print(head(md$Barcodes, 5))
+cat("文件 Barcodes 前5:\n")
+b <- fread("data/GSE162335_SingleCellBarcodes.tsv.gz", header=F)$V1
+print(head(b, 5))
+cat("\n格式差异示例:\n")
+cat("元数据:", md$Barcodes[1], "\n")
+cat("文件:", b[1], "\n")
+cat("文件去掉前缀:", gsub(".*:", "", b[1]), "\n")
+cat("匹配:", md$Barcodes[1] == gsub(".*:", "", b[1]), "\n")

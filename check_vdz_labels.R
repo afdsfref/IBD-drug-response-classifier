@@ -1,0 +1,10 @@
+#!/usr/bin/env Rscript
+pd <- read.csv("results/GSE234736_pdata.csv", stringsAsFactors = FALSE)
+cat("=== vedolizuman.response.ch1 ===\n")
+print(table(pd[["vedolizuman.response.ch1"]]))
+cat("=== vedolizumab.treatment.ch1 ===\n")
+print(table(pd[["vedolizumab.treatment.ch1"]]))
+cat("=== study.group.ch1 ===\n")
+print(table(pd[["study.group.ch1"]]))
+cat("=== 前几行关键列 ===\n")
+print(head(pd[, c("title","vedolizumab.treatment.ch1","vedolizuman.response.ch1","study.group.ch1")]))

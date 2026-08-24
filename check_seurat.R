@@ -1,0 +1,5 @@
+cat("Seurat:", requireNamespace("Seurat", quietly=TRUE), "\n")
+cat("SeuratObject:", requireNamespace("SeuratObject", quietly=TRUE), "\n")
+cat("data.table:", requireNamespace("data.table", quietly=TRUE), "\n")
+cat("Matrix:", requireNamespace("Matrix", quietly=TRUE), "\n")
+cat("Rversion:", R.version.string, "\n")
